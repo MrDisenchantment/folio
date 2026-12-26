@@ -1,9 +1,7 @@
 services:
   folio:
-    # Docker сам берёт свежий main с GitHub, git pull на сервере для сайта не нужен
-    build: https://github.com/MrDisenchantment/folio.git#main
-    # пересобирать при каждом up, а не брать старый образ
-    pull_policy: build
+    image: ${FOLIO_IMAGE:?Укажите FOLIO_IMAGE}:latest
+    pull_policy: always
     container_name: folio
     restart: unless-stopped
     expose:

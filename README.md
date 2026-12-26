@@ -7,11 +7,11 @@ docker build -t folio .
 docker run --rm -p 8080:80 folio
 ```
 
-Сайт откроется на http://localhost:8080. Пуш в `main` вызывает service-puller, и сайт пересобирается на сервере (`.github/workflows/deploy.yml`).
+Сайт откроется на http://localhost:8080. Пуш в `main` публикует образ в Docker Hub и вызывает service-puller, который обновляет сайт на сервере (`.github/workflows/deploy.yml`).
 
 ## Запуск на сервере
 
-`docker-compose.yml` собирает сайт из ветки `main` на GitHub и поднимает его, туннель Cloudflare и service-puller:
+`docker-compose.yml` поднимает сайт из Docker Hub, туннель Cloudflare и service-puller:
 
 ```
 cp .env-example .env   # заполнить значения
