@@ -1,0 +1,44 @@
+name: Deploy
+
+# Каждый пуш в main просит service-puller на сервере пересобрать и перезапустить сайт.
+# Сам образ собирает docker compose на сервере.
+# В Settings → Secrets and variables → Actions → Secrets нужны:
+#   SERVICE_PULLER_URL — https-адрес service-puller, без /deploy/folio
+#   SERVICE_PULLER_DEPLOY_TOKEN — тот же токен, что в .env на сервере
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy
+  # новый пуш ждёт, а не обрывает деплой на середине
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Обновить сайт через Service Puller
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          SERVICE_PULLER_URL: ${{ secrets.SERVICE_PULLER_URL }}
+          SERVICE_PULLER_DEPLOY_TOKEN: ${{ secrets.SERVICE_PULLER_DEPLOY_TOKEN }}
+        run: |
+          : "${SERVICE_PULLER_URL:?Set repository secret SERVICE_PULLER_URL}"
+          : "${SERVICE_PULLER_DEPLOY_TOKEN:?Set repository secret SERVICE_PULLER_DEPLOY_TOKEN}"
+
+          status=$(curl --silent --show-error --proto '=https' \
+            --connect-timeout 15 --max-time 630 \
+            --request POST --user "deploy:${SERVICE_PULLER_DEPLOY_TOKEN}" \
+            --output /dev/null --write-out '%{http_code}' \
+            --url "${SERVICE_PULLER_URL%/}/deploy/folio")
+
+          if [[ "$status" != 204 ]]; then
+            printf 'Service Puller returned HTTP %s (expected 204)\n' "$status" >&2
+            exit 1
+          fi
