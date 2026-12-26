@@ -1,0 +1,51 @@
+services:
+  folio:
+    image: ${FOLIO_IMAGE:?Укажите FOLIO_IMAGE}:latest
+    pull_policy: always
+    container_name: folio
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - proxy
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARED_TUNNEL_TOKEN:?Укажите CLOUDFLARED_TUNNEL_TOKEN}
+    networks:
+      - proxy
+
+  service-puller:
+    image: ${SERVICE_PULLER_IMAGE:?Укажите SERVICE_PULLER_IMAGE}:latest
+    pull_policy: always
+    container_name: service-puller
+    restart: unless-stopped
+    environment:
+      DEPLOY_TOKEN: ${SERVICE_PULLER_DEPLOY_TOKEN:?Укажите SERVICE_PULLER_DEPLOY_TOKEN}
+      DEPLOY_SERVICES: ${SERVICE_PULLER_DEPLOY_SERVICES:-folio}
+      DOCKER_HOST: unix:///var/run/docker.sock
+    working_dir: ${SERVICE_PULLER_PROJECT_DIR:-${PWD}}
+    expose:
+      - "8080"
+    networks:
+      - proxy
+    volumes:
+      - type: bind
+        source: ${SERVICE_PULLER_DOCKER_SOCKET:-/var/run/docker.sock}
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
+      - type: bind
+        source: .
+        target: ${SERVICE_PULLER_PROJECT_DIR:-${PWD}}
+        read_only: true
+        bind:
+          create_host_path: false
+
+networks:
+  proxy:
+    name: proxy

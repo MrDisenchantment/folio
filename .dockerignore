@@ -1,3 +1,6 @@
+# Всё, что лежит в корне, но не относится к сайту: иначе nginx отдавал бы это наружу.
+# Первая строка закрывает .git, .github, .env, .env-example и остальные скрытые файлы
 .*
 Dockerfile
+docker-compose*.yml
 README.md
