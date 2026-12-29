@@ -22,8 +22,8 @@
     <meta property="og:image:alt" content="Home page of Eldar’s portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="claude:search" content="Prototype home screen for a multidisciplinary designer portfolio. A large uppercase intro line decorated with kaomoji and small icons sits above an endless photo slider pinned to the bottom edge, its cards growing taller from left to right. White, black type, one blue accent." />
-    <script type="module" crossorigin src="./assets/index-DjJKp-MX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-28KaQGGL.css">
+    <script type="module" crossorigin src="./assets/index-DQAZmaNZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dc0h36Aa.css">
   </head>
   <body>
     <!-- главная: текст про меня + слайдер проектов у нижнего края -->
@@ -109,14 +109,16 @@
         <a href="#/" class="is-active" data-page="work" data-t data-draw-line>Work</a>
         <a href="#/about" data-page="about" data-t data-draw-line>About me</a>
         <button type="button" data-contact aria-haspopup="dialog" aria-expanded="false" data-t data-draw-line>Contact</button>
-        <!-- язык, на который переключит кнопка (src/lang.js) -->
-        <button type="button" data-lang data-draw-line>Rus</button>
       </nav>
       <!-- только на About me: как ссылка в меню, но у нижнего края -->
       <div class="about-links">
         <button type="button" data-cv data-t data-draw-line>Open CV</button>
       </div>
-      <a class="mail" data-draw-line href="mailto:eldar.dsgn@gmail.com">eldar.dsgn@gmail.com</a>
+      <div class="corner">
+        <a class="mail" data-draw-line href="mailto:eldar.dsgn@gmail.com">eldar.dsgn@gmail.com</a>
+        <!-- смена языка (src/lang.js): планета, при наведении крутится -->
+        <button type="button" class="globe" data-lang><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(14 20 20)"><circle cx="20" cy="20" r="17"/><path d="M5.300 13H34.700M5.300 27H34.700"/><path class="m"/><path class="m" d="M20 3A8.500 17 0 0 0 20 37"/><path class="m" d="M20 3A8.500 17 0 0 1 20 37"/></g></svg></button>
+      </div>
     </div>
 
     <!-- линза по краям экрана: прогрессивный блюр + RGB-сдвиг -->
